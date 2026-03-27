@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Registration Form</title>
+ 
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Arial',sans-serif;
+    }
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg,#71b1e6,#9b59b6);
+        }
+        .container{
+            width: 400px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .form{
+            padding: 20px;
+           
+            
+        }
+       
+
+        .tittle{
+            font-size: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+
+        }
+       
+        input[type="text"],[type="password"],[type="email"]{
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid black;
+            border-radius: 4px;
+        }
+        button{
+            width: 100%;
+            padding: 10px;
+            background:  linear-gradient(135deg,#71b1e6,#9b59b6);
+        
+            color:black;
+            border: solid 2px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover{
+            background:white;
+        }
+        .switch{
+            text-align: center;
+            margin-top: 10px;
+
+        }
+        a{
+            text-decoration: none;
+            color:#9b59b6;
+        }
+        a:hover{
+            color:#71b1e6;
+
+        }
+
+
+</style>
+<body>
+  <div class="container">
+     <!-- Login Form -->
+    <div class="form login">
+     
+      <form id="loginBox">
+         <h2 class="tittle">Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p class="switch">Don't have an account? <a href="#"onclick="showRegister()">Register here</a></p>
+      </form>
+    </div>
+   
+
+    <!-- Registration Form -->
+    <div class="form register">
+      
+      <form id="registerBox"style="display:none;">
+        <h2 class="tittle">SIGN-UP</h2>
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <input type="password" id="regConfirmPassword" placeholder="Confirm Password" required>
+         <div class="gender"> <label> GENDER:</label><br>
+          <input type="radio" id="male" name="gender" value="male">
+            <label for="male"> Male</label><br>
+            <input type="radio" id="female" name="gender" value="female">
+
+            <label for="female"> Female</label><br>
+            </div>
+        <button type="submit">Sign-Up</button>
+        <p class="switch">Already have an account? <a href="#"onclick="showLogin()">Login here</a></p>
+      </form>
+    </div>
+    
+  </div>
+  <script>
+    function showRegister(){
+        document.getElementById("loginBox").style.display="none";
+        document.getElementById("registerBox").style.display="block";
+    }
+    function showLogin(){
+        document.getElementById("registerBox").style.display="none";
+        document.getElementById("loginBox").style.display="block";
+    }
+  </script>
+
+
+</body>
+</html>
